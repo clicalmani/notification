@@ -50,7 +50,7 @@ final class NotificationContext
                 fn($c) =>$c instanceof BackedEnum ? $c->value : (string) $c,$event->via()
             ),
             table:     method_exists($notifiable, 'getTable')
-                            ? $notifiable->getTable()
+                            ? $notifiable->getTable()->name()
                             : strtolower($shortName) . 's',
             id:        isset($notifiable->id)
                             ? $notifiable->id

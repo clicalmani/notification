@@ -1,6 +1,6 @@
 <?php
 
-namespace Notification\Test\Fixtures;
+namespace Notification\Test\Fixtures\Notifiables;
 
 use Clicalmani\Database\Traits\Notifiable;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Notification\Test\Unit\Notifications;
+namespace Notification\Test\Unit;
 
 use Clicalmani\Notification\NotificationContext;
 use PHPUnit\Framework\TestCase;
