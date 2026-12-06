@@ -30,11 +30,11 @@ final class EmailChannel implements NotificationChannelInterface
     public function send(NotificationContext $context): void
     {
         $to = $context->routeFor(self::name());
-
+        
         if (! $to) {
             throw new RuntimeException('No email route resolved.');
         }
-
+        
         mailer()->to($to)->send($context->event->toMail());
     }
 }

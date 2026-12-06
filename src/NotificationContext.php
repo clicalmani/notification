@@ -15,6 +15,11 @@ use BackedEnum;
 final class NotificationContext
 {
     /**
+     * Timestamp (microtime) set by the metrics auto-instrumentation when dispatch starts.
+     */
+    public ?float $startedAt = null;
+
+    /**
      * Initializes a new NotificationContext instance.
      *
      * @param string[] $channels List of requested channel names.
@@ -50,7 +55,7 @@ final class NotificationContext
                 fn($c) =>$c instanceof BackedEnum ? $c->value : (string) $c,$event->via()
             ),
             table:     method_exists($notifiable, 'getTable')
-                            ? $notifiable->getTable()->name()
+                            ? $notifiable->getTable()
                             : strtolower($shortName) . 's',
             id:        isset($notifiable->id)
                             ? $notifiable->id
