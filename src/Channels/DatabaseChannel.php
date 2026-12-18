@@ -63,11 +63,11 @@ final class DatabaseChannel implements NotificationChannelInterface
         $payload = [];
 
         if (method_exists($context->event, 'toDatabase')) {
-            $payload = $context->event->toDatabase();
+            $payload = $context->event->toBroadcast();
         } elseif (method_exists($context->event, 'toArray')) {
             $payload = $context->event->toArray();
         };
-        
-        DB::table('notifications')->insert($payload)->query();
+
+        $success = DB::table('notifications')->insert($payload);
     }
 }

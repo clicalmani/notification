@@ -15,11 +15,6 @@ use BackedEnum;
 final class NotificationContext
 {
     /**
-     * Timestamp (microtime) set by the metrics auto-instrumentation when dispatch starts.
-     */
-    public ?float $startedAt = null;
-
-    /**
      * Initializes a new NotificationContext instance.
      *
      * @param string[] $channels List of requested channel names.
